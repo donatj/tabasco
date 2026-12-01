@@ -2,7 +2,6 @@ import { AbstractBaseController } from "./AbstractController";
 import type { TabLiController } from "./TabLiController";
 
 export class ListController extends AbstractBaseController {
-
 	protected controllers: TabLiController[] = [];
 
 	public constructor(protected list: HTMLUListElement) {
@@ -11,7 +10,7 @@ export class ListController extends AbstractBaseController {
 
 	public empty() {
 		this.controllers = [];
-		this.list.innerHTML = '';
+		this.list.innerHTML = "";
 	}
 
 	public addTabLiController(tliC: TabLiController) {
@@ -26,5 +25,4 @@ export class ListController extends AbstractBaseController {
 	public getTabLiControllers() {
 		return this.controllers;
 	}
-
 }
