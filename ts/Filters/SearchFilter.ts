@@ -1,6 +1,20 @@
-
 import type { TabFilter } from "../Controllers/DomainListController";
-import { ActiveFilter, AnyFilter, AudibleFilter, BuildHostFilter, BuildLogicalAndFilter, BuildLogicalNotFilter, BuildTabIdFilter, BuildTextMatchFilter, BuildWindowIdFilter, DiscardedFilter, FrozenFilter, HighlightedFilter, MutedFilter, PinnedFilter } from "./TabFilter";
+import {
+	ActiveFilter,
+	AnyFilter,
+	AudibleFilter,
+	BuildHostFilter,
+	BuildLogicalAndFilter,
+	BuildLogicalNotFilter,
+	BuildTabIdFilter,
+	BuildTextMatchFilter,
+	BuildWindowIdFilter,
+	DiscardedFilter,
+	FrozenFilter,
+	HighlightedFilter,
+	MutedFilter,
+	PinnedFilter,
+} from "./TabFilter";
 
 export enum SearchType {
 	// no = "no",
@@ -33,7 +47,6 @@ interface SearchToken {
 }
 
 export class SearchFilter {
-
 	public buildFilter(search: string): TabFilter {
 		const tokens = this.tokenize(search);
 		const filters: TabFilter[] = [];
@@ -57,8 +70,11 @@ export class SearchFilter {
 				// 	break;
 				case SearchType.host:
 				case SearchType.domain:
-					if (token.value.indexOf('=') === 0 ) {
-						filter = BuildHostFilter(token.value.substring(1), true);
+					if (token.value.indexOf("=") === 0) {
+						filter = BuildHostFilter(
+							token.value.substring(1),
+							true,
+						);
 					} else {
 						filter = BuildHostFilter(token.value, false);
 					}
@@ -74,7 +90,10 @@ export class SearchFilter {
 						filter = MutedFilter;
 					} else if (token.value == "pinned") {
 						filter = PinnedFilter;
-					} else if (token.value == "highlighted" || token.value == "selected") {
+					} else if (
+						token.value == "highlighted" ||
+						token.value == "selected"
+					) {
 						filter = HighlightedFilter;
 					} else if (token.value == "active") {
 						filter = ActiveFilter;
@@ -123,7 +142,7 @@ export class SearchFilter {
 	}
 
 	public tokenize(search: string): SearchToken[] {
-		const result = search.match(/(?:\S*"[^"]*")|(?:\S+)/mg);
+		const result = search.match(/(?:\S*"[^"]*")|(?:\S+)/gm);
 		if (!result) {
 			return [];
 		}

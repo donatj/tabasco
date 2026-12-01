@@ -1,11 +1,10 @@
 import { AbstractBaseController } from "./AbstractController";
 
 export class TabLiButtonController extends AbstractBaseController {
-
 	constructor(icon: string, title: string) {
-		super(document.createElement('button'), "tab-li-button");
+		super(document.createElement("button"), "tab-li-button");
 
-		const img = document.createElement('img');
+		const img = document.createElement("img");
 		img.src = icon;
 		img.width = 10;
 
@@ -14,6 +13,6 @@ export class TabLiButtonController extends AbstractBaseController {
 	}
 
 	public onClick(listener: EventListener): void {
-		this.container.addEventListener('click', listener);
+		this.container.addEventListener("click", listener);
 	}
 }
