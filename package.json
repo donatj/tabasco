@@ -17,7 +17,7 @@
     "@rollup/plugin-node-resolve": "^16.0.3",
     "@rollup/plugin-typescript": "^12.3.1",
     "@stylistic/eslint-plugin-ts": "^4.4.1",
-    "eslint": "^9.39.0",
+    "eslint": "^10.17.0",
     "rollup": "^4.63.5",
     "sass": "^2.3.0",
     "tslib": "^2.9.1",
