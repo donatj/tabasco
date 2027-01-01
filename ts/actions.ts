@@ -1,6 +1,9 @@
 import { closeTabs, getAllWindows } from "./chrome.js";
 
-export async function mergeAllWindows(window: chrome.windows.Window, tabs: chrome.tabs.Tab[]) {
+export async function mergeAllWindows(
+	window: chrome.windows.Window,
+	tabs: chrome.tabs.Tab[],
+) {
 	const windows = await getAllWindows();
 	const windowsById: { [i: number]: chrome.windows.Window } = {};
 	for (const w of windows) {
@@ -15,7 +18,7 @@ export async function mergeAllWindows(window: chrome.windows.Window, tabs: chrom
 			continue;
 		}
 
-		if (!(windowsById[t.windowId].state == 'fullscreen' && t.active)) {
+		if (!(windowsById[t.windowId].state == "fullscreen" && t.active)) {
 			chrome.tabs.move(t.id, { windowId: window.id, index: -1 });
 		}
 
@@ -30,14 +33,14 @@ function findDupes(tabs: chrome.tabs.Tab[]): chrome.tabs.Tab[] {
 
 	const urls: string[] = [];
 	for (const t of tabs) {
-		const a = document.createElement('a');
+		const a = document.createElement("a");
 		if (!t.url) {
 			continue;
 		}
 
 		a.href = t.url;
 
-		if (a.protocol != 'http:' && a.protocol != 'https:') {
+		if (a.protocol != "http:" && a.protocol != "https:") {
 			continue;
 		}
 
@@ -59,9 +62,12 @@ export async function removeDupes(tabs: chrome.tabs.Tab[]) {
 	}
 }
 
-export async function moveTabsToWindow(window: chrome.windows.Window, tabs: chrome.tabs.Tab[]) {
+export async function moveTabsToWindow(
+	window: chrome.windows.Window,
+	tabs: chrome.tabs.Tab[],
+) {
 	if (!window.id) {
-		throw new Error('No window id');
+		throw new Error("No window id");
 	}
 
 	const tabIds = tabs
@@ -76,7 +82,7 @@ export async function moveTabsToWindow(window: chrome.windows.Window, tabs: chro
 }
 
 export async function newWindowWithTabs(tabs: chrome.tabs.Tab[]) {
-	const currentWindow = await chrome.windows.getCurrent()
+	const currentWindow = await chrome.windows.getCurrent();
 
 	tabs = tabs.sort((a, b) => {
 		if (a.windowId == currentWindow.id && b.windowId != currentWindow.id) {
@@ -108,7 +114,7 @@ export async function newWindowWithTabs(tabs: chrome.tabs.Tab[]) {
 	});
 
 	if (!e || !e.id) {
-		throw new Error('No window id');
+		throw new Error("No window id");
 	}
 
 	const tabIds: number[] = [];
@@ -126,7 +132,6 @@ export async function newWindowWithTabs(tabs: chrome.tabs.Tab[]) {
 }
 
 export class ActionBarManager {
-
 	private multipleWindows: boolean = false;
 	private dupesExist: boolean = false;
 	private isSearching: boolean = false;
@@ -151,11 +156,16 @@ export class ActionBarManager {
 	}
 
 	public render() {
-		this.wrap.style.display = this.multipleWindows || this.dupesExist || this.isSearching ? '' : 'none';
-		this.btnMergeAll.style.display = (!this.isSearching && this.multipleWindows) ? '' : 'none';
-		this.btnRemoveDupes.style.display = (!this.isSearching && this.dupesExist) ? '' : 'none';
-		this.btnMoveToNewWindow.style.display = this.isSearching ? '' : 'none';
-		this.btnAdopt.style.display = this.isSearching ? '' : 'none';
+		this.wrap.style.display =
+			this.multipleWindows || this.dupesExist || this.isSearching
+				? ""
+				: "none";
+		this.btnMergeAll.style.display =
+			!this.isSearching && this.multipleWindows ? "" : "none";
+		this.btnRemoveDupes.style.display =
+			!this.isSearching && this.dupesExist ? "" : "none";
+		this.btnMoveToNewWindow.style.display = this.isSearching ? "" : "none";
+		this.btnAdopt.style.display = this.isSearching ? "" : "none";
 	}
 
 	private hasMultipleWindows(tabs: chrome.tabs.Tab[]): boolean {
@@ -165,7 +175,7 @@ export class ActionBarManager {
 				return true;
 			}
 
-			lastWindowId = tab.windowId
+			lastWindowId = tab.windowId;
 		}
 
 		return false;

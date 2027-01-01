@@ -1,4 +1,3 @@
-
 export async function getAllTabs(): Promise<chrome.tabs.Tab[]> {
 	const windows = await getAllWindows();
 	const tabs: chrome.tabs.Tab[] = [];
@@ -17,11 +16,16 @@ export function getCurrentWindow() {
 }
 
 export function getAllWindows() {
-	return chrome.windows.getAll({ populate: true, windowTypes: ['normal', 'popup'] });
+	return chrome.windows.getAll({
+		populate: true,
+		windowTypes: ["normal", "popup"],
+	});
 }
 
 export async function focusTab(tab: chrome.tabs.Tab): Promise<void> {
-	if (!tab.id) { return; }
+	if (!tab.id) {
+		return;
+	}
 	await chrome.tabs.update(tab.id, { highlighted: true });
 	await chrome.windows.update(tab.windowId, { focused: true });
 }
@@ -44,16 +48,15 @@ export function getTabGroup(groupId: number) {
 }
 
 export class TabGroupLookupMemoizer {
-
-	private memo: { [key: number]: chrome.tabGroups.TabGroup } = {}
+	private memo: { [key: number]: chrome.tabGroups.TabGroup } = {};
 
 	async getTabGroup(groupId: number) {
 		if (this.memo[groupId]) {
 			return this.memo[groupId];
 		}
-		const tg = await getTabGroup(groupId)
-		this.memo[groupId] = tg
+		const tg = await getTabGroup(groupId);
+		this.memo[groupId] = tg;
 
-		return tg
+		return tg;
 	}
 }

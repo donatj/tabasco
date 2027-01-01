@@ -28,3 +28,11 @@ Additionally you can:
 ## Installation
 
 Tabasco can be installed from the [Chrome Store](https://chrome.google.com/webstore/detail/tabasco/apnefdpgaignkblccanndkelkjabjgjh).
+
+## Building
+
+Install Node.js 24 and npm. Run `make install` and `make build`.
+The build also requires `make` and `envsubst`.
+Run `make release` to create a release ZIP file. This also requires `jq` and `zip`.
+Run `make lint` and `make format-check` to check the source.
+Run `make lint-fix` and `make format` to apply fixes.

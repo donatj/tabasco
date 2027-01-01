@@ -4,7 +4,10 @@ export interface ControllerInterface {
 }
 
 export abstract class AbstractBaseController implements ControllerInterface {
-	constructor(protected container: HTMLElement, protected name: string) {
+	constructor(
+		protected container: HTMLElement,
+		protected name: string,
+	) {
 		this.container.classList.add(`${this.name}--controller`);
 	}
 
@@ -19,5 +22,4 @@ export abstract class AbstractBaseController implements ControllerInterface {
 	public getName() {
 		return this.name;
 	}
-
 }

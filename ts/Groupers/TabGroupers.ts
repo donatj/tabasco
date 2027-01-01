@@ -62,7 +62,7 @@ export function byDomainGrouper(tabs: chrome.tabs.Tab[]): TabGroup {
 
 		const a = new URL(t.url);
 
-		if (a.protocol != 'http:' && a.protocol != 'https:') {
+		if (a.protocol != "http:" && a.protocol != "https:") {
 			continue;
 		}
 

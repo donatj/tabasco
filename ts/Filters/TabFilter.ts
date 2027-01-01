@@ -8,7 +8,7 @@ export function AnyFilter(): boolean {
 
 export function BuildTextMatchFilter(text: string): TabFilter {
 	const esc = escapeRegExp(normalize(text));
-	const match = new RegExp(esc, 'i');
+	const match = new RegExp(esc, "i");
 
 	return function TextMatchFilter(tab: chrome.tabs.Tab): boolean {
 		return match.test(normalize(`${tab.title} ${tab.url}`));
@@ -35,7 +35,7 @@ export function BuildLogicalAndFilter(...filters: TabFilter[]): TabFilter {
 
 export function BuildHostFilter(host: string, exact: boolean = false) {
 	const esc = escapeRegExp(host);
-	const match = new RegExp(esc, 'i');
+	const match = new RegExp(esc, "i");
 
 	return function HostFilter(n: chrome.tabs.Tab): boolean {
 		if (!n.url) {

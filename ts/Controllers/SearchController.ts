@@ -5,14 +5,13 @@ import { anyGrouper } from "../Groupers/TabGroupers";
 import type { DomainListController } from "./DomainListController";
 
 export class SearchController /* YAGNI for now extends AbstractBaseController */ {
-
 	private searchEmitter = new EventEmitter<string | null>();
 
 	public constructor(
 		private searchInput: HTMLInputElement,
 		private dlC: DomainListController,
 	) {
-		searchInput.addEventListener('input', () => {
+		searchInput.addEventListener("input", () => {
 			this.doSearch(searchInput.value);
 		});
 	}
@@ -30,7 +29,6 @@ export class SearchController /* YAGNI for now extends AbstractBaseController */
 			this.dlC.setTabGrouper();
 			this.searchEmitter.trigger(null);
 		}
-
 	}
 
 	public getSearch(): string {
@@ -45,5 +43,4 @@ export class SearchController /* YAGNI for now extends AbstractBaseController */
 	public addSearchListener(listener: Listener<string | null>) {
 		this.searchEmitter.add(listener);
 	}
-
 }

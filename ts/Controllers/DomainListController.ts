@@ -1,4 +1,9 @@
-import { closeTabs, focusTab, getAllTabs, TabGroupLookupMemoizer } from "../chrome";
+import {
+	closeTabs,
+	focusTab,
+	getAllTabs,
+	TabGroupLookupMemoizer,
+} from "../chrome";
 import { AnyFilter } from "../Filters/TabFilter";
 import type { TabGroup } from "../Groupers/TabGroupers";
 import { byDomainGrouper } from "../Groupers/TabGroupers";
@@ -14,7 +19,6 @@ export type TabFilter = (tab: chrome.tabs.Tab) => boolean;
 export type TabGrouper = (tabs: chrome.tabs.Tab[]) => TabGroup;
 
 export class DomainListController extends AbstractBaseController {
-
 	private tabGrouper: TabGrouper = byDomainGrouper;
 
 	private tabFilter: TabFilter = AnyFilter;
@@ -61,8 +65,15 @@ export class DomainListController extends AbstractBaseController {
 
 		for (const h in grouped) {
 			if (grouped[h].tabs.length > 1) {
-				const xxli = new TabLiController(grouped[h].title, `${grouped[h].tabs.length} Tabs`, grouped[h].favicon || 'icon128.png');
-				const xxbtn = new TabLiButtonController('x.png', `Close ${grouped[h].tabs.length} tabs`);
+				const xxli = new TabLiController(
+					grouped[h].title,
+					`${grouped[h].tabs.length} Tabs`,
+					grouped[h].favicon || "icon128.png",
+				);
+				const xxbtn = new TabLiButtonController(
+					"x.png",
+					`Close ${grouped[h].tabs.length} tabs`,
+				);
 
 				xxli.addTabButton(xxbtn);
 
@@ -76,7 +87,9 @@ export class DomainListController extends AbstractBaseController {
 						throw Error("missing search controller");
 					}
 
-					this.sC.setSearch(`${grouped[h].searchType}:${grouped[h].searchValue}`);
+					this.sC.setSearch(
+						`${grouped[h].searchType}:${grouped[h].searchValue}`,
+					);
 				});
 
 				xxli.onAuxClick(async () => {
@@ -88,28 +101,38 @@ export class DomainListController extends AbstractBaseController {
 
 				this.lC.addTabLiController(xxli);
 			} else {
-				const xxli = await this.getTabLiController(grouped[h].tabs[0], tgm);
+				const xxli = await this.getTabLiController(
+					grouped[h].tabs[0],
+					tgm,
+				);
 
 				this.lC.addTabLiController(xxli);
 			}
 		}
 	}
 
-	private async getTabLiController(domainTab: chrome.tabs.Tab, tgm: TabGroupLookupMemoizer) {
+	private async getTabLiController(
+		domainTab: chrome.tabs.Tab,
+		tgm: TabGroupLookupMemoizer,
+	) {
 		let tg: chrome.tabGroups.TabGroup | null = null;
 		if (domainTab.groupId !== chrome.tabGroups.TAB_GROUP_ID_NONE) {
 			tg = await tgm.getTabGroup(domainTab.groupId);
 		}
 
 		const dtli = new TabLiController(
-			(tg?.title ? `${tg.title} – ` : '') + (domainTab.title || domainTab.url || "Unnamed Tab"),
+			(tg?.title ? `${tg.title} – ` : "") +
+				(domainTab.title || domainTab.url || "Unnamed Tab"),
 			"",
-			domainTab.favIconUrl || 'icon128.png',
+			domainTab.favIconUrl || "icon128.png",
 			domainTab.url,
 			tg?.color,
 		);
 
-		const dcbtn = new TabLiButtonController('x.png', 'Close ' + JSON.stringify(domainTab.title));
+		const dcbtn = new TabLiButtonController(
+			"x.png",
+			"Close " + JSON.stringify(domainTab.title),
+		);
 		dtli.addTabButton(dcbtn);
 
 		dcbtn.onClick(async (e) => {
@@ -133,5 +156,4 @@ export class DomainListController extends AbstractBaseController {
 
 		return dtli;
 	}
-
 }

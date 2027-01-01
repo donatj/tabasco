@@ -1,5 +1,5 @@
 export function escapeRegExp(s: string): string {
-	return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+	return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
 /**
@@ -7,5 +7,8 @@ export function escapeRegExp(s: string): string {
  * and then simply removing the unicode accent mark range
  */
 export function normalize(s: string): string {
-	return s.toLocaleLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+	return s
+		.toLocaleLowerCase()
+		.normalize("NFD")
+		.replace(/[\u0300-\u036f]/g, "");
 }
