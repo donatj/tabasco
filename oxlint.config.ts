@@ -4,6 +4,7 @@ export default defineConfig({
 	env: {
 		browser: true,
 		node: true,
+		webextensions: true,
 	},
 	categories: {
 		correctness: "error",

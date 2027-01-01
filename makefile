@@ -21,17 +21,17 @@ clean:
 
 .PHONY: lint lint-fix
 lint:
-	npx oxlint --config oxlint.config.mjs ts
+	npx oxlint --config oxlint.config.ts ts
 
 lint-fix:
-	npx oxlint --config oxlint.config.mjs --fix ts
+	npx oxlint --config oxlint.config.ts --fix ts
 
 .PHONY: format format-check
 format:
-	npx oxfmt --config oxfmt.config.mjs --write ts
+	npx oxfmt --config oxfmt.config.ts --write ts
 
 format-check:
-	npx oxfmt --config oxfmt.config.mjs --check ts
+	npx oxfmt --config oxfmt.config.ts --check ts
 
 .PHONY: fix
 fix: lint-fix format
